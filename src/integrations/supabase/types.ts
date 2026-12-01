@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -29,6 +29,7 @@ export type Database = {
           referred_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -67,6 +68,7 @@ export type Database = {
           last_reminder_sent_at: string | null
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -93,6 +95,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -118,7 +121,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_welcome_bonus: { Args: never; Returns: number }
+      claim_welcome_bonus: { Args: Record<PropertyKey, never>; Returns: number }
       get_top_referrers: {
         Args: { p_limit?: number }
         Returns: {
@@ -127,7 +130,10 @@ export type Database = {
           referral_count: number
         }[]
       }
-      move_referral_earnings: { Args: never; Returns: number }
+      move_referral_earnings: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       record_transaction: {
         Args: { p_amount: number; p_description: string; p_type: string }
         Returns: {
