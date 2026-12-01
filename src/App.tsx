@@ -16,7 +16,6 @@ import Notifications from "./pages/Notifications";
 import Security from "./pages/Security";
 import Settings from "./pages/Settings";
 import WeeklyRewards from "./pages/WeeklyRewards";
-import PaymentPreview from "./pages/PaymentPreview";
 import NotFound from "./pages/NotFound";
 import ChatAssistant from "./components/ChatAssistant";
 import { installAuthBridge } from "./lib/authBridge";
@@ -47,7 +46,6 @@ const App = () => (
           <Route path="/security" element={<Security />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/weekly-rewards" element={<WeeklyRewards />} />
-          <Route path="/payment-preview" element={<PaymentPreview />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
