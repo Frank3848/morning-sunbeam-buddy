@@ -146,7 +146,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
               <div className="bg-muted/50 rounded-xl p-4">
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-medium">Price</span>
-                  <span className="text-2xl font-bold text-primary">₦7,000</span>
+                  <span className="text-2xl font-bold text-primary">₦8,500</span>
                 </div>
               </div>
 
@@ -178,7 +178,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
                 <div className="border-t pt-3 mt-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">Amount</span>
-                    <span className="text-2xl font-bold text-primary">₦7,000</span>
+                    <span className="text-2xl font-bold text-primary">₦8,500</span>
                   </div>
                 </div>
               </div>
@@ -288,7 +288,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
                       <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Exact Amount</p>
                       <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-primary/15 text-primary">REQUIRED</span>
                     </div>
-                    <p className="font-black text-2xl text-primary leading-tight mt-0.5">₦7,000<span className="text-sm text-muted-foreground font-bold">.00</span></p>
+                    <p className="font-black text-2xl text-primary leading-tight mt-0.5">₦8,500<span className="text-sm text-muted-foreground font-bold">.00</span></p>
                   </div>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
                 {[
                   "Open your banking app and select Transfer",
                   "Enter the account details above",
-                  "Send exactly ₦7,000 — no more, no less",
+                  "Send exactly ₦8,500 — no more, no less",
                   "Tap the button below after payment",
                 ].map((s, i) => (
                   <div key={i} className="flex items-start gap-2.5">
@@ -347,7 +347,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
                       (also called Reference, Session ID, or Receipt Number) from your bank app.
                     </p>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Once submitted, our system will begin the automatic checkout and verification of your ₦7,000 payment.
+                      Once submitted, our system will begin the automatic checkout and verification of your ₦8,500 payment.
                     </p>
                   </div>
                 </div>
@@ -357,7 +357,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Where to find it</p>
                 {[
                   "Open your bank app and go to Transaction History",
-                  "Tap the ₦7,000 transfer you just sent",
+                  "Tap the ₦8,500 transfer you just sent",
                   "Copy the Transaction ID / Reference / Session ID",
                   "Paste it below and tap Submit",
                 ].map((s, i) => (
@@ -427,14 +427,14 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
 
             <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-2xl p-6">
               <p className="text-sm text-red-900 dark:text-red-200 mb-4 font-semibold">
-                Please make payment with the exact amount of ₦7,000
+                Please make payment with the exact amount of ₦8,500
               </p>
               <p className="text-xs text-red-800 dark:text-red-300 mb-3">
                 Common reasons for payment verification failure:
               </p>
               <ul className="text-xs text-red-800 dark:text-red-300 text-left space-y-2">
                 <li>• Payment has not been completed</li>
-                <li>• Incorrect payment amount (must be exactly ₦7,000)</li>
+                <li>• Incorrect payment amount (must be exactly ₦8,500)</li>
                 <li>• Network delay in processing payment</li>
                 <li>• Payment sent to wrong account</li>
               </ul>
