@@ -33,10 +33,10 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
 
   const BANKS = [
     {
-      id: "moniepoint",
-      bank: "Moniepoint MFB",
-      number: "5313094138",
-      name: "Simon Obadiah",
+      id: "palmpay",
+      bank: "PalmPay",
+      number: "8963955485",
+      name: "TERHILE EPHRAIM TARHEMBA",
     },
   ] as const;
 
