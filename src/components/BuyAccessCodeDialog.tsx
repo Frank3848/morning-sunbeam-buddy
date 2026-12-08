@@ -30,6 +30,18 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
   const [formData, setFormData] = useState(() => getAutoFilledData());
   const [accessCode, setAccessCode] = useState("");
   const [transactionId, setTransactionId] = useState("");
+  const [countdown, setCountdown] = useState(10);
+
+  useEffect(() => {
+    if (step !== "verifying") return;
+    if (countdown <= 0) {
+      setStep("failed");
+      toast.error("No payment received");
+      return;
+    }
+    const t = setTimeout(() => setCountdown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [step, countdown]);
 
   const BANKS = [
     {
@@ -97,12 +109,8 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
       toast.error("Please enter a valid Payment Transaction ID");
       return;
     }
+    setCountdown(10);
     setStep("verifying");
-    toast.success("Transaction ID submitted. Verifying your payment...");
-    setTimeout(() => {
-      setStep("failed");
-      toast.error("No payment received");
-    }, 3500);
   };
 
   const copyToClipboard = (text: string) => {
@@ -399,7 +407,7 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
                   onClick={handleSubmitTxnId}
                   className="flex-1 h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold shadow-lg shadow-primary/20"
                 >
-                  Submit & Start Checkout
+                  I have completed the payment
                 </Button>
               </div>
             </div>
@@ -410,8 +418,12 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
 
         {step === "verifying" && (
           <div className="py-12 text-center">
-            <Loader2 className="h-12 w-12 animate-spin text-primary mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">Checking for your payment...</h3>
+            <div className="relative w-24 h-24 mx-auto mb-4">
+              <Loader2 className="h-24 w-24 animate-spin text-primary absolute inset-0" />
+              <span className="absolute inset-0 flex items-center justify-center text-3xl font-black text-primary">{countdown}</span>
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Processing your payment...</h3>
+            <p className="text-xs text-muted-foreground mb-1">Reference: <span className="font-mono font-semibold text-foreground">{transactionId.trim()}</span></p>
             <p className="text-sm text-muted-foreground">Please wait while we verify your payment</p>
           </div>
         )}
@@ -422,8 +434,12 @@ export function BuyAccessCodeDialog({ open, onOpenChange }: BuyAccessCodeDialogP
               <XCircle className="h-10 w-10 text-red-600 dark:text-red-500" />
             </div>
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold">No Payment Found!</DialogTitle>
+              <DialogTitle className="text-2xl font-bold">No Payment Received</DialogTitle>
             </DialogHeader>
+            <p className="text-sm text-muted-foreground">
+              No payment was received for reference{" "}
+              <span className="font-mono font-bold text-foreground">{transactionId.trim()}</span>
+            </p>
 
             <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-2xl p-6">
               <p className="text-sm text-red-900 dark:text-red-200 mb-4 font-semibold">
